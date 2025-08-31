@@ -1,6 +1,6 @@
-import axios from "axios";
+import axios, { AxiosRequestConfig } from "axios";
 
-export default axios.create({
+const fetchInstance = axios.create({
   baseURL: "https://api.rawg.io/api",
   params: {
     key: "dd38b7948a6c4c01bfcdc6262397d8d3",
@@ -11,3 +11,14 @@ export interface FetchResponse<T> {
   count: number;
   results: T[];
 }
+
+class APIClient<T> {
+  endpoint: string;
+  constructor(endpoint: string) {
+    this.endpoint = endpoint;
+  }
+  getAll = (config?: AxiosRequestConfig) =>
+    fetchInstance.get<FetchResponse<T>>(this.endpoint, config).then((res) => res.data);
+}
+
+export default APIClient;

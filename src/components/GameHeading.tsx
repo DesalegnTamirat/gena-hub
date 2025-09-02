@@ -1,17 +1,11 @@
 import { Heading } from "@chakra-ui/react";
-import { GameQuery } from "../App";
-import useGenres from "../hooks/useGenres";
 import useGenre from "../hooks/useGenre";
 import usePlatform from "../hooks/usePlatform";
+import useGameQueryStore from "../store/queryStore";
 
-interface Props {
-  gameQuery: GameQuery;
-}
-
-const GameHeading = ({ gameQuery }: Props) => {
-  const { data: genres } = useGenres();
-  const genre = useGenre(gameQuery.genreId);
-  const platform = usePlatform(gameQuery.platformId);
+const GameHeading = () => {
+  const genre = useGenre(useGameQueryStore(s => s.genreId));
+  const platform = usePlatform(useGameQueryStore(s => s.platformId));
   const heading = `${platform?.name || ""} ${
     genre?.name || ""
   } Games`;

@@ -20,6 +20,9 @@ class APIClient<T> {
   }
   getAll = (config?: AxiosRequestConfig) =>
     fetchInstance.get<FetchResponse<T>>(this.endpoint, config).then((res) => res.data);
+  get = (id: number | string) => {
+    return fetchInstance.get<T>(this.endpoint + '/' + id).then(res => res.data)
+  }
 }
 
 export default APIClient;

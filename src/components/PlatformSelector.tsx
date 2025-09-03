@@ -1,14 +1,15 @@
 import { Button, Menu, MenuButton, MenuItem, MenuList } from "@chakra-ui/react";
 import { BsChevronDown } from "react-icons/bs";
-import usePlatforms, { Platform } from "../hooks/usePlatforms";
+import usePlatforms from "../hooks/usePlatforms";
+import { Platform } from "../entities/Platform";
 import usePlatform from "../hooks/usePlatform";
 import useGameQueryStore from "../store/queryStore";
 
 const PlatformSelector = () => {
   const { data, error } = usePlatforms();
-  const setPlatformId = useGameQueryStore(s => s.setPlatformId);
+  const setPlatformId = useGameQueryStore((s) => s.setPlatformId);
 
-  const selectedPlatform = usePlatform(useGameQueryStore(s => s.platformId));
+  const selectedPlatform = usePlatform(useGameQueryStore((s) => s.platformId));
   if (error) return null;
 
   return (
